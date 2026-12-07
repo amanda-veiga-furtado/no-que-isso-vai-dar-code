@@ -51,6 +51,8 @@ O sistema foi pensado para facilitar a busca por receitas com base nos ingredien
 
 ## Estrutura do projeto
 
+Uma listagem completa e visual da estrutura do repositorio esta disponivel em [`arquivos_do_projeto.txt`](./arquivos_do_projeto.txt).
+
 ```text
 TCC/
 ├── composer.json
@@ -218,9 +220,9 @@ Este repositório foi publicado como projeto acadêmico e de estudo. Para uso em
 
 ## Autoria
 
-Projeto desenvolvido por Amanda Veiga Furtado como Trabalho de Conclusão de Curso (TCC) para o curso de Análise e Desenvolvimento de Sistemas da Faculdade de Tecnologia do Ipiranga.
+Projeto começou sendo desenvolvido por Amanda Veiga Furtado como Trabalho de Conclusão de Curso (TCC) para o curso de Análise e Desenvolvimento de Sistemas da Faculdade de Tecnologia do Ipiranga.
 
 ## Repositório
 
-- GitHub: https://github.com/amanda-veiga-furtado/TCC
+- GitHub: https://github.com/amanda-veiga-furtado/No-Que-Isso-Vai-Dar-Code
 
