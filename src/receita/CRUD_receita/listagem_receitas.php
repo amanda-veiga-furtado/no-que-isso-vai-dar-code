@@ -2,7 +2,13 @@
 session_start();
 ob_start();
 
-include_once '../include_once.php';
+require_once __DIR__ . '/../../include_once.php';
+
+if (!isset($conn) || !($conn instanceof PDO)) {
+    http_response_code(503);
+    echo '<p>Não foi possível acessar o banco de dados no momento.</p>';
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -99,7 +105,7 @@ include_once '../include_once.php';
                                 <a href="registro_receita.php?id_receita=<?php echo htmlspecialchars($id_receita); ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="imagem_receita.php?id=<?php echo (int) $id_receita; ?>"
+                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>"
                                             alt="Imagem da receita">
                                         <div class="projcard-textbox">
                                             <div class="projcard-title" style="color: var(--cinza-secundario); margin-bottom: 10px; margin-top: 10px" title="<?php echo htmlspecialchars($nome_receita); ?>">

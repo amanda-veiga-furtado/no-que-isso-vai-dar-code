@@ -9,8 +9,8 @@ if (!isset($_SESSION['id_usuario'])) {
     exit();
 }
 
-include_once '../include_once.php';
-require_once __DIR__ . '/../functions/imagem_receita.php';
+require_once __DIR__ . '/../../include_once.php';
+require_once __DIR__ . '/../../../images/gerenciador_imagem.php';
 
 $erro = ""; // Inicializa uma variável para armazenar mensagens de erro
 $dados = []; // Inicializa uma variável para armazenar mensagens de erro
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verifica se o formulário foi en
 
                     <h2>Imagem</h2>
                     <input type="file" name="imagem_receita_blob">
-                    <img src="imagem_receita.php?id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita" style="width: 100%;">
+                    <img src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita" style="width: 100%;">
 
                     <h2>Ingredientes</h2>
                     <div id="ingredientes-container">

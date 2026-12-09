@@ -2,7 +2,7 @@
 session_start(); // Inicia a sessão
 ob_start();
 
-include_once '../include_once.php';
+require_once __DIR__ . '/../../include_once.php';
 
 $id_receita = filter_input(INPUT_GET, "id_receita", FILTER_SANITIZE_NUMBER_INT); // Obtém o ID da receita da URL
 
@@ -321,7 +321,7 @@ try {
             <div class="container_form">
 
                 <!-- Imagem da Receita -->
-                <img src="imagem_receita.php?id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita">
+                <img src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita">
 
                 <div class="container_conteudo_receita">
                     <div class="form-title-big">
