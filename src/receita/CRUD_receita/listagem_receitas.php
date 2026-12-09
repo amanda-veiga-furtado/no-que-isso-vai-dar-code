@@ -42,6 +42,9 @@ if (!isset($conn) || !($conn instanceof PDO)) {
                         </button>
                     </form>
                 </div>
+                <p style="width: 90%; text-align: right;">
+                    <a href="listagem_receitas_categoria.php">Filtrar receitas por categoria</a>
+                </p>
 
                 <?php
                 // Captura a busca do usuário
