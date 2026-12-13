@@ -62,6 +62,8 @@ TCC/
 │   └── tcc_receitas.sql
 ├── docs/
 ├── installers/
+├── images/
+│   └── gerenciador_imagem.php
 ├── src/
 │   ├── admin/
 │   ├── css/
@@ -108,14 +110,24 @@ Se preferir, faça isso pelo phpMyAdmin e verifique se a estrutura do banco foi 
 O arquivo de conexão está em `src/conexao.php` e usa a configuração padrão local:
 
 ```php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "tcc_receitas";
-$port = 3306;
+$host = getenv('TCC_DB_HOST') ?: 'localhost';
+$port = (int) (getenv('TCC_DB_PORT') ?: 3306);
+$dbname = getenv('TCC_DB_NAME') ?: 'tcc_receitas';
+$user = getenv('TCC_DB_USER') ?: 'root';
+$pass = getenv('TCC_DB_PASSWORD') ?: '';
 ```
 
-Se o seu ambiente usar outras credenciais, ajuste esses valores antes de iniciar a aplicação.
+Para ambientes que não sejam locais, configure as credenciais por variáveis de ambiente:
+
+```text
+TCC_DB_HOST=localhost
+TCC_DB_PORT=3306
+TCC_DB_NAME=tcc_receitas
+TCC_DB_USER=root
+TCC_DB_PASSWORD=sua-senha
+```
+
+Não registre senhas reais no repositório.
 
 ### 5) Configure o ambiente web
 
@@ -224,5 +236,5 @@ Projeto começou sendo desenvolvido por Amanda Veiga Furtado como Trabalho de Co
 
 ## Repositório
 
-- GitHub: https://github.com/amanda-veiga-furtado/No-Que-Isso-Vai-Dar-Code
+- GitHub: https://github.com/amanda-veiga-furtado/no-que-isso-vai-dar-code
 

@@ -3,7 +3,7 @@ session_start();
 ob_start();
 
 include_once '../include_once.php';
-require_once __DIR__ . '/../functions/imagem_receita.php';
+require_once __DIR__ . '/../../images/gerenciador_imagem.php';
 
 if (!isset($_SESSION['id_usuario'])) {
     // header("Location: login.php");
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
         $mensagem = "Desculpe, esse nome de usuário já está em uso. Tente um nome diferente";
     } elseif (empty($mensagem)) {
         $query_update = $imagem
-            ? "UPDATE usuario SET nome_usuario = :nome_usuario, imagem_usuario_blob = :imagem_usuario_blob, imagem_receita_mime = :imagem_usuario_mime WHERE id_usuario = :id_usuario"
+            ? "UPDATE usuario SET nome_usuario = :nome_usuario, imagem_usuario_blob = :imagem_usuario_blob WHERE id_usuario = :id_usuario"
             : "UPDATE usuario SET nome_usuario = :nome_usuario WHERE id_usuario = :id_usuario";
         $stmt = $conn->prepare($query_update);
         $stmt->bindParam(':nome_usuario', $novo_nome_usuario);
@@ -47,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
 
         if ($imagem) {
             $stmt->bindValue(':imagem_usuario_blob', $imagem['conteudo'], PDO::PARAM_LOB);
-            $stmt->bindValue(':imagem_usuario_mime', $imagem['tipo'], PDO::PARAM_STR);
         }
 
         if ($stmt->execute()) {
@@ -58,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
     }
 }
 
-$src_imagem_usuario = 'imagem_usuario.php?id=' . (int) $id_usuario;
+$src_imagem_usuario = '/TCC/images/gerenciador_imagem.php?tipo=usuario&id=' . (int) $id_usuario;
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">

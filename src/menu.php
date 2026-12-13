@@ -34,16 +34,17 @@
             <?php endif; ?>
 
             <li><a href="/TCC/src/receita/busca_ingrediente/busca_ingrediente.php">Busca por Ingrediente</a></li>
-            <li><a href="/TCC/src/receita/listagem_receitas.php">Receitas</a></li>
+            <li><a href="/TCC/src/receita/CRUD_receita/listagem_receitas.php">Lista de Receitas</a></li>
+            <li><a href="/TCC/src/receita/CRUD_receita/listagem_receitas_categoria.php">Lista de Receitas por Categoria</a></li>
 
             <?php if ($isLogged): ?>
-                <li><a href="/TCC/src/receita/cadastrar_receita.php">Postar Receita</a></li>
+                <li><a href="/TCC/src/receita/CRUD_receita/cadastrar_receita.php">Postar Receita</a></li>
                 <li><a href="/TCC/src/receita/sugestao.php">Sugestão</a></li>
                 <li><a href="/TCC/src/usuario/dashboard.php"><i class="fa fa-user"></i></a></li>
             <?php endif; ?>
 
             <?php if ($isAdmin): ?>
-                <li><a href="/TCC/src/admin/dashboard_admin.php"><i class="fa-solid fa-lock-open"></i></a></li>
+                <li><a href="/TCC/src/admin/painel_administrativo.php"><i class="fa-solid fa-lock-open"></i></a></li>
             <?php endif; ?>
         </ul>
     </nav>

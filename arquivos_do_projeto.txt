@@ -1,0 +1,80 @@
+# Arquivos do projeto - No Que Isso Vai Dar?
+#
+# Estrutura principal do repositorio
+# Gerado em: 2026-12-07
+
+No-Que-Isso-Vai-Dar/
+|
+|-- .gitattributes
+|-- .gitignore ✅
+|-- README.md ✅
+|-- arquivos_do_projeto.txt
+|-- checklist
+|-- composer.lock ✅
+|
+|-- docs/
+|   `-- No Que Isso Vai Dar Site - De Receitas Com Busca Por Ingrediente.pdf ✅
+|
+|-- images/
+|   `-- gerenciador_imagem.php
+|
+`-- src/
+    |-- admin/
+    |   |-- painel_administrativo.php ✅
+    |   |-- registro_usuario_admin.php ✅
+
+    |
+    |-- css/
+    |   |-- carousel_frontend.css
+    |   |-- frontend.php
+    |   `-- menu_frontend.css
+    |
+    |-- functions/
+    |   |-- validacao_campos_texto.js ✅
+    |   `-- validacao_campos_texto.php ✅
+    |
+    |-- home/
+    |   |-- carousel.php
+    |   |-- carousel_frontend.css
+    |   |-- home.php
+    |   `-- imagem_carousel.php
+    |
+    |-- receita/
+    |   |-- CRUD_receita/
+    |   |   |-- cadastrar_receita.php
+    |   |   |-- deletar_receita.php
+    |   |   |-- editar_receita.php
+    |   |   |-- listagem_receitas.php
+    |   |   |-- receita.txt
+    |   |   `-- registro_receita.php
+    |   |
+    |   |-- busca_ingrediente/
+    |   |   |-- busca_ingrediente.php
+    |   |   `-- listagem_receita_ingrediente.php
+    |   |
+    |   `-- interagir_receita/
+    |       `-- avaliacao_receita/
+    |           |-- avaliar_receita.php
+    |           |-- processa_avaliacao.php
+    |           `-- sugestao.php
+    |
+    |-- usuario/
+    |   |-- dashboard.php ✅
+    |   |-- login.php ✅
+    |   |-- sair.php ✅
+    |   `-- recuperar_senha/
+    |       `-- recuperar_senha.php
+    |
+    |-- images/
+    |   |-- gerenciador_imagem.php ✅
+    |
+    |-- conexao.php ✅
+    |-- include_once.php ✅
+    `-- menu.php ✅
+
+Resumo:
+- Arquivos PHP: 30
+- Arquivos CSS: 3
+- Arquivos JavaScript: 1
+- Outros arquivos: 8
+- Total de arquivos principais: 42

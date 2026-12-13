@@ -127,7 +127,7 @@ try {
             exit;
         }
         $consulta = $conn->prepare(
-            'SELECT imagem_usuario_blob, imagem_receita_mime
+            'SELECT imagem_usuario_blob
              FROM usuario
              WHERE id_usuario = :id'
         );
@@ -135,7 +135,7 @@ try {
         $consulta->execute();
         $linha = $consulta->fetch(PDO::FETCH_ASSOC);
         $conteudo = $linha['imagem_usuario_blob'] ?? null;
-        $tipoMime = $linha['imagem_receita_mime'] ?? null;
+        $tipoMime = detectarTipoImagem((string) $conteudo);
     } else {
         $consulta = $conn->prepare(
             'SELECT blob_imagem, mime_imagem
@@ -160,7 +160,7 @@ if (is_resource($conteudo)) {
 
 if (!is_string($conteudo) || $conteudo === '') {
     if ($tipoImagem !== 'padrao') {
-        header('Location: /TCC/images/imagem.php?tipo=padrao', true, 302);
+        header('Location: /TCC/images/gerenciador_imagem.php?tipo=padrao', true, 302);
         exit;
     }
     http_response_code(404);

@@ -79,7 +79,7 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
                                 <a href="registro_usuario_admin.php?id_usuario=<?php echo $id_usuario; ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="<?php echo '../usuario/imagem_usuario.php?id=' . (int) $usuario['id_usuario']; ?>" alt="Imagem do Usuário"
+                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=usuario&id=<?php echo (int) $usuario['id_usuario']; ?>" alt="Imagem do Usuário"
                                             style="object-fit: cover; ">
                                         <div class="projcard-textbox">
                                             <div class="projcard-subtitle">
@@ -283,10 +283,10 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
                             // Exibir as receitas e categorias encontradas
                             ?>
                             <div class="projcard">
-                                <a href="../receita/registro_receita.php?id_receita=<?php echo htmlspecialchars($id_receita); ?>"
+                                <a href="../receita/CRUD_receita/registro_receita.php?id_receita=<?php echo htmlspecialchars($id_receita); ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="<?php echo '../receita/imagem_receita.php?id=' . (int) $id_receita; ?>"
+                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>"
                                             alt="Imagem da receita">
                                         <div class="projcard-textbox">
                                             <div class="projcard-title"
@@ -314,7 +314,7 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
 
                                                 // Botão "Deletar"
                                                 // echo '<button class="button-orange" style="width: 9.3vw; margin-bottom: 10px; margin-top: 10px;">Deletar</button>';
-                                                echo '<a href="deletar_receita.php?id_receita=' . htmlspecialchars($id_receita) . '" class="button-orange" style="width: 9.3vw; margin-bottom: 10px; margin-top: 10px; text-align: center;" title="Deletar Receita Permanentemente">';
+                                                echo '<a href="../receita/CRUD_receita/deletar_receita.php?id_receita=' . htmlspecialchars($id_receita) . '" class="button-orange" style="width: 9.3vw; margin-bottom: 10px; margin-top: 10px; text-align: center;" title="Deletar Receita Permanentemente">';
                                                 echo '<i class="fa-solid fa-trash"></i>';
                                                 echo '</a>';
 
@@ -323,7 +323,7 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
                                                 echo '<i class="fa-solid fa-user"></i>';
                                                 echo '</a>';
 
-                                                echo '<a href="../receita/registro_receita.php?id_receita=' . htmlspecialchars($id_receita) . '" class="button-yellow" style="width: 9.3vw; margin-bottom: 10px; margin-top: 10px; text-align: center;"title="Ver Receita">';
+                                                echo '<a href="../receita/CRUD_receita/registro_receita.php?id_receita=' . htmlspecialchars($id_receita) . '" class="button-yellow" style="width: 9.3vw; margin-bottom: 10px; margin-top: 10px; text-align: center;"title="Ver Receita">';
                                                 echo '<i class="fa-solid fa-spoon"></i>';
                                                 echo '</a>';
 

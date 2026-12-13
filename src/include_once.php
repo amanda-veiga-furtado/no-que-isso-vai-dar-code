@@ -7,8 +7,8 @@ ob_start();
 
 require_once __DIR__ . '/functions/validacao_campos_texto.php';
 
-include_once 'conexao.php';
-include_once 'css/frontend.php';
-include_once 'menu.php';
+require_once __DIR__ . '/conexao.php';
+require_once __DIR__ . '/css/frontend.php';
+require_once __DIR__ . '/menu.php';
 ?>
 <script src="/TCC/src/functions/validacao_campos_texto.js?v=<?php echo filemtime(__DIR__ . '/functions/validacao_campos_texto.js'); ?>"></script>
