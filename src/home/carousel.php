@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../conexao.php';
+require_once __DIR__ . '/../caminhos.php';
 
 if (!isset($conn) || !($conn instanceof PDO)) {
     http_response_code(500);
@@ -23,11 +24,11 @@ try {
 }
 
 $slides = [
-    ['Explore Receitas', 'Descubra uma variedade de receitas deliciosas.', '/TCC/src/receita/CRUD_receita/listagem_receitas.php', 'Ver Receitas'],
-    ['Crie Sua Receita', 'Compartilhe suas próprias receitas.', '/TCC/src/receita/CRUD_receita/cadastrar_receita.php', 'Cadastrar'],
-    ['Busca por Ingredientes', 'Receitas com o que você tem em casa.', '/TCC/src/receita/busca_ingrediente/busca_ingrediente.php', 'Buscar'],
-    ['Sugestões', 'Receitas pensadas para você.', '/TCC/src/receita/sugestao.php', 'Ver'],
-    ['Faça Login', 'Gerencie suas receitas.', '/TCC/src/usuario/login.php', 'Login'],
+    ['Explore Receitas', 'Descubra uma variedade de receitas deliciosas.', caminho_app('receita/CRUD_receita/listagem_receitas.php'), 'Ver Receitas'],
+    ['Crie Sua Receita', 'Compartilhe suas próprias receitas.', caminho_app('receita/CRUD_receita/cadastrar_receita.php'), 'Cadastrar'],
+    ['Busca por Ingredientes', 'Receitas com o que você tem em casa.', caminho_app('receita/busca_ingrediente/busca_ingrediente.php'), 'Buscar'],
+    ['Sugestões', 'Receitas pensadas para você.', caminho_app('usuario/sugestao.php'), 'Ver'],
+    ['Faça Login', 'Gerencie suas receitas.', caminho_app('usuario/login.php'), 'Login'],
 ];
 ?>
 

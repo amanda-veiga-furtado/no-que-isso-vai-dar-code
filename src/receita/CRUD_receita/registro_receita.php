@@ -321,7 +321,7 @@ try {
             <div class="container_form">
 
                 <!-- Imagem da Receita -->
-                <img src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita">
+                <img src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita">
 
                 <div class="container_conteudo_receita">
                     <div class="form-title-big">

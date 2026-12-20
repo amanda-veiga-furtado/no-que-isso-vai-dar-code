@@ -108,7 +108,7 @@ if (!isset($conn) || !($conn instanceof PDO)) {
                                 <a href="registro_receita.php?id_receita=<?php echo htmlspecialchars($id_receita); ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>"
+                                        <img class="projcard-img" src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=receita&id=<?php echo (int) $id_receita; ?>"
                                             alt="Imagem da receita">
                                         <div class="projcard-textbox">
                                             <div class="projcard-title" style="color: var(--cinza-secundario); margin-bottom: 10px; margin-top: 10px" title="<?php echo htmlspecialchars($nome_receita); ?>">

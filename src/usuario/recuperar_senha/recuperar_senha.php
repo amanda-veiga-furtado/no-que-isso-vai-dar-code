@@ -3,6 +3,7 @@ session_start();
 header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store, private');
 require_once __DIR__ . '/../../conexao.php';
+require_once __DIR__ . '/../../caminhos.php';
 $autoload = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
 if (is_file($autoload)) {
     require_once $autoload;
@@ -75,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':token_hash' => $tokenHash,
                     ]);
 
-                    $urlBase = getenv('TCC_BASE_URL') ?: 'http://localhost/TCC';
+                    $urlBase = getenv('TCC_BASE_URL') ?: 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $appBaseUrl;
                     $link = rtrim($urlBase, '/') . '/src/usuario/recuperar_senha/recuperar_senha.php?token=' . urlencode($token);
                     $hostSmtp = trim((string) (getenv('TCC_SMTP_HOST') ?: ''));
                     $usuarioSmtp = trim((string) (getenv('TCC_SMTP_USER') ?: ''));

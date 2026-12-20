@@ -11,7 +11,7 @@ include_once '../include_once.php';
 if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] !== 'a') {
     // Redireciona para uma página de login
     $_SESSION['mensagem'] = "Acesso negado! Somente administradores podem acessar esta página.";
-    header("Location: http://localhost/TCC/src/usuario/login.php");
+    header("Location: " . caminho_app('usuario/login.php'));
     exit(); // Para garantir que o restante da página não será carregado
 }
 

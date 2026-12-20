@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../images/gerenciador_imagem.php';
 
 if (!isset($_SESSION['id_usuario'])) {
     // header("Location: login.php");
-    header("Location: http://localhost/TCC/src/usuario/login.php?mensagem=" . urlencode("Para prosseguir, é necessário estar logado."));
+    header("Location: " . caminho_app('usuario/login.php') . "?mensagem=" . urlencode("Para prosseguir, é necessário estar logado."));
     exit();
 }
 
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_profile'])) {
     }
 }
 
-$src_imagem_usuario = '/TCC/images/gerenciador_imagem.php?tipo=usuario&id=' . (int) $id_usuario;
+$src_imagem_usuario = caminho_app('gerenciador_imagem.php', 'images') . '?tipo=usuario&id=' . (int) $id_usuario;
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">

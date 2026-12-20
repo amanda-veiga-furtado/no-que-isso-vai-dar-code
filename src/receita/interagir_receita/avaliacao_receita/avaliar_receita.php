@@ -1,6 +1,6 @@
 <?php
 
-include_once '..\include_once.php';
+require_once __DIR__ . '/../../../include_once.php';
 
 session_start(); // Iniciar a sessão
 ?>

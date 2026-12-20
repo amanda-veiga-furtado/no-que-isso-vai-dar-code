@@ -5,7 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/menu_frontend.css">
+    <?php
+    if (!function_exists('caminho_app')) {
+        require_once __DIR__ . '/caminhos.php';
+    }
+    ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(caminho_app('css/menu_frontend.css'), ENT_QUOTES, 'UTF-8'); ?>">
 </head>
 
 <body>
@@ -27,24 +32,24 @@
 
         <!-- Menu -->
         <ul class="menuItems" id="myLinks">
-            <li><a href="/TCC/src/home/home.php"><i class="fa fa-home"></i> Home</a></li>
+            <li><a href="<?php echo caminho_app('home/home.php'); ?>"><i class="fa fa-home"></i> Home</a></li>
 
             <?php if (!$isLogged): ?>
-                <li><a href="/TCC/src/usuario/login.php">Login</a></li>
+                <li><a href="<?php echo caminho_app('usuario/login.php'); ?>">Login</a></li>
             <?php endif; ?>
 
-            <li><a href="/TCC/src/receita/busca_ingrediente/busca_ingrediente.php">Busca por Ingrediente</a></li>
-            <li><a href="/TCC/src/receita/CRUD_receita/listagem_receitas.php">Lista de Receitas</a></li>
-            <li><a href="/TCC/src/receita/CRUD_receita/listagem_receitas_categoria.php">Lista de Receitas por Categoria</a></li>
+            <li><a href="<?php echo caminho_app('receita/busca_ingrediente/busca_ingrediente.php'); ?>">Busca por Ingrediente</a></li>
+            <li><a href="<?php echo caminho_app('receita/CRUD_receita/listagem_receitas.php'); ?>">Lista de Receitas</a></li>
+            <li><a href="<?php echo caminho_app('receita/CRUD_receita/listagem_receitas_categoria.php'); ?>">Lista de Receitas por Categoria</a></li>
 
             <?php if ($isLogged): ?>
-                <li><a href="/TCC/src/receita/CRUD_receita/cadastrar_receita.php">Postar Receita</a></li>
-                <li><a href="/TCC/src/receita/sugestao.php">Sugestão</a></li>
-                <li><a href="/TCC/src/usuario/dashboard.php"><i class="fa fa-user"></i></a></li>
+                <li><a href="<?php echo caminho_app('receita/CRUD_receita/cadastrar_receita.php'); ?>">Postar Receita</a></li>
+                <li><a href="<?php echo caminho_app('usuario/sugestao.php'); ?>">Sugestão</a></li>
+                <li><a href="<?php echo caminho_app('usuario/dashboard.php'); ?>"><i class="fa fa-user"></i></a></li>
             <?php endif; ?>
 
             <?php if ($isAdmin): ?>
-                <li><a href="/TCC/src/admin/painel_administrativo.php"><i class="fa-solid fa-lock-open"></i></a></li>
+                <li><a href="<?php echo caminho_app('admin/painel_administrativo.php'); ?>"><i class="fa-solid fa-lock-open"></i></a></li>
             <?php endif; ?>
         </ul>
     </nav>

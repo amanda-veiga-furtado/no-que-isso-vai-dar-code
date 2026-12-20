@@ -252,7 +252,7 @@ $ingredientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($ingredientes as $ingrediente) { ?>
                 <div class="card-wrapper">
                     <div class="card">
-                        <img src="/TCC/images/gerenciador_imagem.php?tipo=ingrediente&amp;id=<?php echo (int) $ingrediente['id_ingrediente']; ?>" alt="<?php echo htmlspecialchars($ingrediente['nome_ingrediente'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <img src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=ingrediente&amp;id=<?php echo (int) $ingrediente['id_ingrediente']; ?>" alt="<?php echo htmlspecialchars($ingrediente['nome_ingrediente'], ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="container">
                             <h3 title="<?php echo htmlspecialchars(
                                             $ingrediente['nome_ingrediente']

@@ -40,7 +40,7 @@ function exibirIngredientes($ingredientes)
             $ingrediente = $ingredientesPorId[$id] ?? null;
             if ($ingrediente) {
                 echo '<button style="font-size: 16px; display: inline-flex; align-items: center; gap: 8px;">'
-                    . '<img src="/TCC/images/gerenciador_imagem.php?tipo=ingrediente&id=' . (int) $ingrediente['id_ingrediente'] . '" alt="" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%;">'
+                    . '<img src="' . caminho_app('gerenciador_imagem.php', 'images') . '?tipo=ingrediente&id=' . (int) $ingrediente['id_ingrediente'] . '" alt="" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%;">'
                     . htmlspecialchars($ingrediente['nome_ingrediente'], ENT_QUOTES, 'UTF-8')
                     . '</button>';
             }
@@ -166,7 +166,7 @@ function exibirIngredientes($ingredientes)
                                     <a href="../CRUD_receita/registro_receita.php?id_receita=<?php echo (int) $idReceita; ?>"
                                         style="text-decoration: none; display: block;">
                                         <div class="projcard-innerbox">
-                                            <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $idReceita; ?>" alt="Imagem da receita">
+                                            <img class="projcard-img" src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=receita&id=<?php echo (int) $idReceita; ?>" alt="Imagem da receita">
                                             <div class="projcard-textbox">
                                                 <div class="projcard-title" style="color: var(--cinza-secundario); margin-bottom: 10px; margin-top: 10px" title="<?php echo htmlspecialchars($receita['nome_receita'], ENT_QUOTES, 'UTF-8'); ?>">
                                                     <?php

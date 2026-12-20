@@ -7,7 +7,7 @@ include_once '../include_once.php';
 // Verificar se o usuário está logado e se é administrador
 if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] !== 'a') {
     $_SESSION['mensagem'] = "Acesso negado! Somente administradores podem acessar esta página.";
-    header("Location: http://localhost/TCC/src/usuario/login.php");
+    header("Location: " . caminho_app('usuario/login.php'));
     exit();
 }
 ?>
@@ -79,7 +79,7 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
                                 <a href="registro_usuario_admin.php?id_usuario=<?php echo $id_usuario; ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=usuario&id=<?php echo (int) $usuario['id_usuario']; ?>" alt="Imagem do Usuário"
+                                        <img class="projcard-img" src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=usuario&id=<?php echo (int) $usuario['id_usuario']; ?>" alt="Imagem do Usuário"
                                             style="object-fit: cover; ">
                                         <div class="projcard-textbox">
                                             <div class="projcard-subtitle">
@@ -185,7 +185,7 @@ include_once '../include_once.php';
 if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] !== 'a') {
     //Redireciona para uma página de login
     $_SESSION['mensagem'] = "Acesso negado! Somente administradores podem acessar esta página.";
-    header("Location: http://localhost/TCC/src/usuario/login.php");
+    header("Location: " . caminho_app('usuario/login.php'));
     exit(); // Para garantir que o restante da página não será carregado
 }
 ?>
@@ -286,7 +286,7 @@ if (!isset($_SESSION['id_usuario']) || $_SESSION['statusAdministrador_usuario'] 
                                 <a href="../receita/CRUD_receita/registro_receita.php?id_receita=<?php echo htmlspecialchars($id_receita); ?>"
                                     style="text-decoration: none; display: block;">
                                     <div class="projcard-innerbox">
-                                        <img class="projcard-img" src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>"
+                                        <img class="projcard-img" src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=receita&id=<?php echo (int) $id_receita; ?>"
                                             alt="Imagem da receita">
                                         <div class="projcard-textbox">
                                             <div class="projcard-title"

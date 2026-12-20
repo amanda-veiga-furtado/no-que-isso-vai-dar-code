@@ -4,7 +4,7 @@ ob_start();
 
 if (!isset($_SESSION['id_usuario'])) {
 
-    header('Location: http://localhost/TCC/src/usuario/login.php'); // Redireciona para a página de login
+    header('Location: ' . caminho_app('usuario/login.php')); // Redireciona para a página de login
     $_SESSION['mensagem'] = "Para prosseguir, é necessário estar logado.";
     exit();
 }
@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verifica se o formulário foi en
 
                     <h2>Imagem</h2>
                     <input type="file" name="imagem_receita_blob">
-                    <img src="/TCC/images/gerenciador_imagem.php?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita" style="width: 100%;">
+                    <img src="<?php echo caminho_app('gerenciador_imagem.php', 'images'); ?>?tipo=receita&id=<?php echo (int) $id_receita; ?>" alt="Imagem da Receita" style="width: 100%;">
 
                     <h2>Ingredientes</h2>
                     <div id="ingredientes-container">
