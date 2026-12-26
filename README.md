@@ -1,240 +1,190 @@
 # No Que Isso Vai Dar?
 
-Projeto de TCC em PHP, MySQL e JavaScript para compartilhar receitas culinárias de forma simples, prática e colaborativa. A plataforma permite que usuários cadastrem receitas, pesquisem por ingredientes, gerenciem perfil e participem de uma comunidade de culinária.
+Sistema web de receitas desenvolvido como Trabalho de Conclusão de Curso em PHP, MySQL e JavaScript. O projeto permite pesquisar receitas por ingredientes e gerenciar usuários, receitas e avaliações em uma área administrativa.
 
-## Visão geral
+## Funcionalidades
 
-O sistema foi pensado para facilitar a busca por receitas com base nos ingredientes disponíveis, reduzir desperdício e incentivar a criatividade na cozinha. Além disso, oferece áreas para:
+### Usuários
 
-- cadastro e login de usuários;
-- publicação e edição de receitas;
-- busca por nome, categoria e ingredientes;
-- autenticação de administradores;
-- recuperação de senha por e-mail;
-- gestão de usuários e conteúdo.
+- Cadastro e autenticação
+- Recuperação de senha por token enviado por e-mail
+- Dashboard e edição do perfil
+- Publicação, edição e exclusão de receitas próprias
+- Busca por nome, categoria e ingredientes
+- Avaliação de receitas
+- Envio de sugestões
 
-## Stack
+### Administração
 
-- Front-end: HTML, CSS e JavaScript
-- Back-end: PHP
-- Banco de dados: MySQL
-- Dependência externa principal: PHPMailer
-- Ambiente recomendado: WAMP, XAMPP ou Apache + MySQL local
-
-## Funcionalidades principais
-
-### Usuário
-
-- Cadastro com nome de usuário, e-mail e senha
-- Login com validação de credenciais
-- Recuperação de senha por e-mail
-- Edição de perfil e foto de usuário
-- Publicação de receitas com ingredientes, preparo e imagem
-- Edição e exclusão das próprias receitas
-- Pesquisa por receitas por nome, categoria e ingredientes
-- Sugestões de ingredientes ou categorias
-
-### Administrador
-
-- Visualização de área administrativa
-- Banimento de usuários
+- Gestão de usuários
+- Suspensão de usuários
 - Exclusão de receitas
-- Gestão do conteúdo do sistema
+- Cadastro de usuários administradores
 
-## Requisitos do sistema
+## Tecnologias
 
-- PHP com suporte a PDO e extensão OpenSSL/mbstring normalmente exigidas no ambiente local
+- PHP
+- MySQL com PDO
+- HTML e CSS
+- JavaScript
+- PHPMailer
+- Apache pelo WAMP ou outro servidor compatível
+
+## Estrutura
+
+```text
+no-que-isso-vai-dar/
+├── code/
+│   ├── README.md
+│   ├── arquivos_do_projeto.txt
+│   ├── composer.lock
+│   ├── docs/
+│   ├── images/
+│   └── src/
+│       ├── admin/
+│       ├── css/
+│       ├── functions/
+│       ├── home/
+│       ├── receita/
+│       ├── usuario/
+│       ├── conexao.php
+│       ├── include_once.php
+│       ├── menu.php
+│       └── caminhos.php
+└── database/
+    ├── tcc_receitas.sql
+    ├── recipes-images/
+    └── recipes-master/
+```
+
+Uma lista detalhada dos principais arquivos está em [`arquivos_do_projeto.txt`](./arquivos_do_projeto.txt).
+
+## Requisitos
+
+- PHP 8 ou superior
+- MySQL 8 ou compatível
+- Apache pelo WAMP, XAMPP ou configuração equivalente
 - Composer
-- MySQL
-- Apache ou servidor web local compatível
-- phpMyAdmin (opcional, mas recomendado para importar o banco)
+- Extensões PHP recomendadas: `pdo_mysql`, `openssl` e `mbstring`
 
-## Estrutura do projeto
+## Instalação no WAMP
 
-Uma listagem completa e visual da estrutura do repositorio esta disponivel em [`arquivos_do_projeto.txt`](./arquivos_do_projeto.txt).
+### 1. Prepare os arquivos
 
-```text
-TCC/
-├── composer.json
-├── composer.lock
-├── README.md
-├── database/
-│   └── tcc_receitas.sql
-├── docs/
-├── installers/
-├── images/
-│   └── gerenciador_imagem.php
-├── src/
-│   ├── admin/
-│   ├── css/
-│   ├── functions/
-│   ├── home/
-│   ├── receita/
-│   ├── usuario/
-│   ├── conexao.php
-│   ├── include_once.php
-│   ├── menu.php
-│   └── ...
-└── vendor/
-```
+Coloque o projeto dentro da pasta `www` do WAMP. Este repositório usa os diretórios `code` e `database` separadamente.
 
-## Configuração local
-
-### 1) Clone o repositório
-
-```bash
-git clone https://github.com/amanda-veiga-furtado/TCC.git
-cd TCC
-```
-
-### 2) Instale as dependências
-
-```bash
-composer install
-```
-
-### 3) Crie e importe o banco de dados
-
-1. Inicie o MySQL no WAMP/XAMPP.
-2. Crie um banco chamado `tcc_receitas`.
-3. Importe o arquivo:
+Exemplo:
 
 ```text
-database/tcc_receitas.sql
+C:\wamp64\www\no-que-isso-vai-dar\
 ```
 
-Se preferir, faça isso pelo phpMyAdmin e verifique se a estrutura do banco foi criada corretamente.
+### 2. Crie o banco de dados
 
-### 4) Ajuste a conexão com o banco
+1. Inicie Apache e MySQL no WAMP.
+2. Abra `http://localhost/phpmyadmin`.
+3. Crie um banco chamado `tcc_receitas`.
+4. Importe o arquivo `database/tcc_receitas.sql`.
 
-O arquivo de conexão está em `src/conexao.php` e usa a configuração padrão local:
+O arquivo SQL já contém as tabelas e os dados necessários para o funcionamento básico do projeto.
+
+### 3. Configure a conexão
+
+Edite [`src/conexao.php`](./src/conexao.php) caso o MySQL local não use a configuração padrão:
 
 ```php
-$host = getenv('TCC_DB_HOST') ?: 'localhost';
-$port = (int) (getenv('TCC_DB_PORT') ?: 3306);
-$dbname = getenv('TCC_DB_NAME') ?: 'tcc_receitas';
-$user = getenv('TCC_DB_USER') ?: 'root';
-$pass = getenv('TCC_DB_PASSWORD') ?: '';
+$host = "localhost";
+$user = "root";
+$pass = "";
+$dbname = "tcc_receitas";
+$port = 3306;
 ```
 
-Para ambientes que não sejam locais, configure as credenciais por variáveis de ambiente:
+Não registre senhas reais em um repositório público.
+
+### 4. Instale o PHPMailer
+
+O projeto possui `composer.lock`, mas não inclui `composer.json` nesta versão. Execute dentro da pasta `code`:
+
+```powershell
+composer require phpmailer/phpmailer:^6.12
+```
+
+Isso cria o arquivo de dependências e a pasta `vendor`. A aplicação procura o autoloader em `vendor/autoload.php`.
+
+### 5. Acesse a aplicação
+
+Com os arquivos diretamente em `C:\wamp64\www\no-que-isso-vai-dar\code`, acesse:
 
 ```text
-TCC_DB_HOST=localhost
-TCC_DB_PORT=3306
-TCC_DB_NAME=tcc_receitas
-TCC_DB_USER=root
-TCC_DB_PASSWORD=sua-senha
+http://localhost/no-que-isso-vai-dar/code/src/home/home.php
 ```
 
-Não registre senhas reais no repositório.
+Se renomear ou mover a pasta `code`, ajuste o endereço da mesma forma. Os links internos usam `src/caminhos.php` para identificar a base da aplicação.
 
-### 5) Configure o ambiente web
+## Recuperação de senha
 
-- Coloque a pasta do projeto em `www` do WAMP ou `htdocs` do XAMPP.
-- Acesse no navegador por um endereço semelhante a:
+A recuperação está disponível em:
 
 ```text
-http://localhost/TCC
+src/usuario/recuperar_senha/recuperar_senha.php
 ```
 
-Ou, se o projeto estiver em uma pasta específica do servidor local, use o caminho equivalente.
-
-## Acesso inicial
-
-A aplicação possui fluxo principal com páginas de:
-
-- home;
-- login/cadastro;
-- dashboard do usuário;
-- dashboard do administrador;
-- cadastro de receitas;
-- listagem e busca de receitas.
-
-A entrada de login/cadastro pode ser acessada em:
+O envio utiliza PHPMailer e SMTP. Configure estas variáveis de ambiente no sistema operacional ou no servidor:
 
 ```text
-src/usuario/login.php
+TCC_SMTP_HOST=smtp.exemplo.com
+TCC_SMTP_PORT=587
+TCC_SMTP_ENCRYPTION=tls
+TCC_SMTP_USER=usuario@exemplo.com
+TCC_SMTP_PASSWORD=sua-senha
+TCC_EMAIL_FROM=usuario@exemplo.com
+TCC_BASE_URL=http://localhost/no-que-isso-vai-dar/code
 ```
 
-## Recuperação de senha por e-mail
+Use `ssl` com a porta `465`, se esse for o método exigido pelo provedor. Nunca envie credenciais reais para o repositório.
 
-A recuperação de senha utiliza PHPMailer com SMTP autenticado. Para funcionar corretamente, as seguintes variáveis de ambiente devem ser configuradas no ambiente em que a aplicação está sendo executada:
+O link de recuperação expira após uma hora e fica associado ao usuário que solicitou o processo.
 
-- `TCC_SMTP_HOST`
-- `TCC_SMTP_PORT` (normalmente `587` para TLS ou `465` para SSL)
-- `TCC_SMTP_ENCRYPTION` (`tls` ou `ssl`)
-- `TCC_SMTP_USER`
-- `TCC_SMTP_PASSWORD`
-- `TCC_EMAIL_FROM` (opcional; usa `TCC_SMTP_USER` se não for informado)
-- `TCC_BASE_URL` (URL base do projeto, por exemplo `http://localhost/TCC`)
+## Principais páginas
 
-Observações:
+- Página inicial: `src/home/home.php`
+- Login e cadastro: `src/usuario/login.php`
+- Dashboard: `src/usuario/dashboard.php`
+- Cadastro de receita: `src/receita/CRUD_receita/cadastrar_receita.php`
+- Busca por ingredientes: `src/receita/busca_ingrediente/busca_ingrediente.php`
+- Painel administrativo: `src/admin/painel_administrativo.php`
 
-- Nunca versionar senhas SMTP no repositório.
-- Para contas do Gmail, normalmente é necessário usar uma senha de app.
-- O link de recuperação expira em aproximadamente uma hora e só pode ser usado uma vez.
+## Segurança
 
-## Arquitetura do projeto
+- Senhas cadastradas com `password_hash()`
+- Verificação de senha com `password_verify()`
+- Consultas parametrizadas com PDO
+- Validações no front-end e no back-end
+- Controle de acesso nas áreas administrativas
+- Tokens de recuperação armazenados como hash SHA-256
 
-O sistema segue uma estrutura de camadas simples, alinhada ao estudo de arquitetura web:
+## Documentação
 
-- camada de apresentação: HTML, CSS e JavaScript;
-- camada de aplicação: páginas PHP e regras de negócio;
-- camada de dados: banco MySQL e consultas preparadas.
+A documentação acadêmica original está em:
 
-Essa separação ajuda a manter a aplicação organizada e a reduzir a chance de falhas de segurança e manutenção.
-
-## Considerações de segurança
-
-- Senhas armazenadas com `password_hash()`
-- Operações com banco utilizando prepared statements
-- Validação de entradas em PHP e no front-end
-- Controle de acesso por perfil de usuário e administrador
-- Mensagens em português para uma melhor usabilidade
-
-## Estado atual
-
-Este projeto já contempla um conjunto funcional de recursos para o fluxo principal de um sistema de receitas, com foco em:
-
-- autenticação;
-- gestão de receitas;
-- busca e filtro;
-- perfil do usuário;
-- administração básica.
-
-Algumas melhorias futuras podem incluir:
-
-- favoritos;
-- denúncias;
-- comentários;
-- visualização por categoria;
-- cálculo automático de porções;
-- expansão da base de dados e filtros dinâmicos.
-
-## Contribuição
-
-Contribuições são bem-vindas. Para colaborar:
-
-```bash
-git checkout -b minha-feature
-# faça suas alterações
-git add .
-git commit -m "feat: adiciona melhoria no sistema"
-git push origin minha-feature
+```text
+docs/No Que Isso Vai Dar Site - De Receitas Com Busca Por Ingrediente.pdf
 ```
 
-Em seguida, abra um pull request para revisão.
+## Próximos passos
 
-## Licença
-
-Este repositório foi publicado como projeto acadêmico e de estudo. Para uso em produção, redistribuição ou adaptação comercial, confirme os termos com a autora ou mantenedora do projeto.
-
-## Autoria
-
-Projeto começou sendo desenvolvido por Amanda Veiga Furtado como Trabalho de Conclusão de Curso (TCC) para o curso de Análise e Desenvolvimento de Sistemas da Faculdade de Tecnologia do Ipiranga.
+- Implementar favoritos
+- Implementar denúncias de receitas
+- Expandir comentários e avaliações
+- Criar uma navegação dedicada por categorias
+- Ajustar proporcionalmente os ingredientes pela quantidade de porções
+- Criar uma versão responsiva ou aplicativo para dispositivos móveis
 
 ## Repositório
 
-- GitHub: https://github.com/amanda-veiga-furtado/no-que-isso-vai-dar-code
+https://github.com/amanda-veiga-furtado/no-que-isso-vai-dar-code
 
+## Autoria
+
+Projeto desenvolvido por Amanda Veiga Furtado como Trabalho de Conclusão de Curso para o curso de Análise e Desenvolvimento de Sistemas da Faculdade de Tecnologia do Ipiranga.
